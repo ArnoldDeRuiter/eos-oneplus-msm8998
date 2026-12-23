@@ -33,6 +33,11 @@ The zip checks the phone, firmware and `vendor` before it writes anything.
 
 Do not relock the bootloader. Do not add Google apps: microG is built in and there is no room for them.
 
+## Updating
+
+From an older build of this ROM: Settings > Updates > Install local update, and pick the new zip. Your apps and data stay.
+Back up first. The updater does not find these builds by itself.
+
 ## If it goes wrong
 
 - A firmware or vendor message: nothing was written. Install OxygenOS 10.0.1 first.

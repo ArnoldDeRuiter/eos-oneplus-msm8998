@@ -16,6 +16,8 @@ No release yet.
 | Part | OnePlus 5T | OnePlus 5 |
 |---|---|---|
 | Boot, encryption, SELinux enforcing | works | not tested |
+| Sideload without existing system partitions | works | not tested |
+| Updating over this ROM with the updater app, data kept | works | not tested |
 | Wi-Fi, LTE registration with two SIMs | works | not tested |
 | NFC | reads cards, but can hang: [details](docs/nfc-hang.md) | not tested |
 | Calls, texts, mobile data | not tested | not tested |
@@ -62,7 +64,7 @@ Everything is fetched unmodified, then `tools/patch.sh` applies these. /e/OS's a
 | `0001` | `build/blueprint` | Lets the build run with 32 GB RAM. Does not affect the ROM |
 | `0002` | device tree | Keeps 256 MiB free in `product` instead of 1.1 GiB. Without it /e/OS's apps do not fit |
 | `0003` | device tree | Puts `init.recovery.qcom.rc` in the recovery. Without it the recovery cannot find the storage |
-| `0004` | `vendor/lineage` | Keeps the installer from unmounting `/cache` on a first install, which stops it with status 1. Not yet proven in a real first install |
+| `0004` | `vendor/lineage` | Keeps the installer from unmounting `/cache` on a first install, which stops it with status 1. Tested on a 5T |
 
 `tools/patch.sh` also adds a symlink that avoids needless recompiling. The kernel and `frameworks/base` are unmodified.
 
