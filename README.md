@@ -40,6 +40,9 @@ tools/keys.sh                  # again: now also creates a key for each system m
 tools/sign.sh release/NAME     # signs the modules and writes the installable zip
 ```
 
+If a pinned commit disappears from ederevx's repos, `tools/fetch.py` can use our forks, where each one is tagged
+`eos-pin-<commit>`: `export EDEREVX_MIRROR=https://github.com/ArnoldDeRuiter/eos-`
+
 Back up `keys/`. An update signed with other keys does not install over the old one.
 
 | Path | Content |
