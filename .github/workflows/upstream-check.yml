@@ -1,0 +1,41 @@
+name: Upstream check
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/upstream-check.yml, tools/check-updates.py, sources.lock]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # Projects that do not end up in this ROM
+      IGNORE: ' (lineage/|device/lineage/atv |packages/apps/Twelve )'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare sources.lock with upstream
+        run: |
+          set +e
+          python3 tools/check-updates.py > all.txt; rc=$?
+          cat all.txt
+          [ $rc -le 2 ] || exit 1
+          grep '^MOVED' all.txt | grep -vE "$IGNORE" > report.txt
+          have=$(awk '$1=="android"{sub("refs/heads/","",$3); print $3}' sources.lock)
+          new=$(git ls-remote --heads https://gitlab.e.foundation/e/os/android.git 'v*-a17' | sed 's#.*refs/heads/##' | grep -xE 'v[0-9.]+-a17' | sort -V | tail -1)
+          [ -n "$have" ] && [ -n "$new" ] || { echo "could not read the /e/OS version"; exit 1; }
+          [ "$(printf '%s\n' "$have" "$new" | sort -V | tail -1)" = "$have" ] || echo "NEW /e/OS release branch: $new (this ROM uses $have)" >> report.txt
+          grep -q '^ERROR' all.txt && errors=1
+          number=$(gh issue list --state open --search 'in:title "Upstream updates available"' --json number --jq '.[0].number') || exit 1
+          if [ -s report.txt ]; then
+            { echo '```'; cat report.txt; echo '```'; } > body.md
+            if [ -n "$number" ]; then gh issue edit "$number" --body-file body.md || exit 1
+            else gh issue create --title "Upstream updates available" --body-file body.md || exit 1; fi
+          elif [ -n "$number" ] && [ -z "$errors" ]; then gh issue close "$number" || exit 1
+          fi
+          [ -z "$errors" ] || { echo "some projects could not be checked"; exit 1; }

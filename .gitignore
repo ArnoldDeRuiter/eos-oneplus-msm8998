@@ -1,0 +1,16 @@
+# source tree and build output (on the SSD)
+/src/
+/storage/
+*.btrfs
+# private signing keys: never commit
+/keys/
+*.pk8
+*.pem
+# local state
+/config.env
+/state/
+/logs/
+__pycache__/
+*.zip
+*.img
+/release/

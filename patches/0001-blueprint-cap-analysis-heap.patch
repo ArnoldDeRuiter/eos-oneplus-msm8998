@@ -1,0 +1,13 @@
+--- a/build/blueprint/bootstrap/command.go
++++ b/build/blueprint/bootstrap/command.go
+@@ -72,6 +72,10 @@
+ 
+ 	if args.NoGC {
+ 		debug.SetGCPercent(-1)
++	} else {
++		// Local change: keep the analysis heap within a 32 GB machine.
++		debug.SetGCPercent(50)
++		debug.SetMemoryLimit(15 << 30)
+ 	}
+ 
+ 	if args.Cpuprofile != "" {

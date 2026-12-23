@@ -1,0 +1,12 @@
+--- a/device/oneplus/msm8998-common/BoardConfigCommon.mk	2026-12-22 01:25:46.780313007 +0100
++++ b/device/oneplus/msm8998-common/BoardConfigCommon.mk	2026-12-22 16:28:29.389220863 +0100
+@@ -80,6 +80,9 @@
+ # The 4 GiB super fits the shared config only in its tight variant; it must be
+ # set before the include reads it
+ BOARD_PRODUCTIMAGE_MINIMAL_PARTITION_RESERVED_SIZE := true
++# /e/OS ships microG and more apps than LineageOS, so the 1.1 GiB kept free for
++# GApps does not fit in super
++BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 268435456
+ 
+ -include vendor/lineage/config/BoardConfigReservedSize.mk
+ 
