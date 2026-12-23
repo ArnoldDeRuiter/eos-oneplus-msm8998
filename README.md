@@ -18,10 +18,9 @@ No release yet.
 | Boot, encryption, SELinux enforcing | works | not tested |
 | Sideload without existing system partitions | works | not tested |
 | Updating over this ROM with the updater app, data kept | works | not tested |
-| Wi-Fi, LTE registration with two SIMs | works | not tested |
+| Wi-Fi, calls, texts, mobile data | works | not tested |
 | NFC | reads cards, but can hang: [details](docs/nfc-hang.md) | not tested |
-| Calls, texts, mobile data | not tested | not tested |
-| Bluetooth, camera, fingerprint, GPS | not tested | not tested |
+| Bluetooth, camera, fingerprint, GPS | works | not tested |
 
 Installing: [docs/install.md](docs/install.md).
 
