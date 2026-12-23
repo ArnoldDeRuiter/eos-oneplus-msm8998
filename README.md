@@ -11,7 +11,9 @@ build scripts.
 
 ## Status
 
-No release yet.
+[Beta 1](https://github.com/ArnoldDeRuiter/eos-oneplus-msm8998/releases/tag/v4.6-a17-beta1), tested on one OnePlus 5T.
+Questions and test results: [/e/OS forum](https://community.e.foundation/t/unofficial-build-oneplus-5t-dumpling-for-e-os-a17-4-6/86922)
+or [XDA](https://xdaforums.com/t/unofficial-build-oneplus-5t-dumpling-for-e-os-a17-4-6.4814313/).
 
 | Part | OnePlus 5T | OnePlus 5 |
 |---|---|---|
@@ -71,6 +73,9 @@ Everything is fetched unmodified, then `tools/patch.sh` applies these. /e/OS's a
 
 - [ederevx](https://github.com/ederevx): 4.19 kernel, device tree, vendor files and HALs for msm8998
 - [/e/ Foundation](https://e.foundation) and [LineageOS](https://lineageos.org)
+
+This build was made with the help of Claude, Anthropic's AI assistant: it helped with the build setup, debugging, patches
+and documentation.
 
 The scripts and docs here are under Apache 2.0. Each patch has the licence of the project it changes. The kernel is
 GPL-2.0; its source is the `kernel/oneplus/msm8998` line in `sources.lock`.
