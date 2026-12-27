@@ -11,14 +11,15 @@ build scripts.
 
 ## Status
 
-[Beta 1](https://github.com/ArnoldDeRuiter/eos-oneplus-msm8998/releases/tag/v4.6-a17-beta1), tested on one OnePlus 5T.
+[Beta 2](https://github.com/ArnoldDeRuiter/eos-oneplus-msm8998/releases/tag/v4.6-a17-beta2) ([changes](CHANGELOG.md)), tested on one OnePlus 5T.
 Questions and test results: [/e/OS forum](https://community.e.foundation/t/unofficial-build-oneplus-5t-dumpling-for-e-os-a17-4-6/86922)
 or [XDA](https://xdaforums.com/t/unofficial-build-oneplus-5t-dumpling-for-e-os-a17-4-6.4814313/).
 
 | Part | OnePlus 5T | OnePlus 5 |
 |---|---|---|
-| Boot, encryption, SELinux enforcing | works | not tested |
+| Boot, encryption, SELinux enforcing | works | starts, reported by a forum user |
 | Sideload without existing system partitions | works | not tested |
+| First install from official /e/OS (5T) or LineageOS 22.2 (5) | works, reported by a forum user | works, reported by a forum user |
 | Updating over this ROM with the updater app, data kept | works | not tested |
 | Wi-Fi, calls, texts, mobile data | works | not tested |
 | NFC | reads cards, but can hang: [details](docs/nfc-hang.md) | not tested |
@@ -64,7 +65,7 @@ Everything is fetched unmodified, then `tools/patch.sh` applies these. /e/OS's a
 |---|---|---|
 | `0001` | `build/blueprint` | Lets the build run with 32 GB RAM. Does not affect the ROM |
 | `0002` | device tree | Keeps 256 MiB free in `product` instead of 1.1 GiB. Without it /e/OS's apps do not fit |
-| `0003` | device tree | Puts `init.recovery.qcom.rc` in the recovery. Without it the recovery cannot find the storage |
+| `0003` | device tree | Leaves out boot image signing with a key that is public. It would only matter on a relocked phone, and you should not relock |
 | `0004` | `vendor/lineage` | Keeps the installer from unmounting `/cache` on a first install, which stops it with status 1. Tested on a 5T |
 
 `tools/patch.sh` also adds a symlink that avoids needless recompiling. The kernel and `frameworks/base` are unmodified.
