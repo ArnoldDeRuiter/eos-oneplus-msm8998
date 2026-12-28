@@ -1,6 +1,6 @@
 # Unofficial /e/OS for the OnePlus 5 and 5T
 
-/e/OS 4.6 on Android 17 (LineageOS 24.0 base) with the 4.19 kernel for msm8998 by
+/e/OS 4.6.1 on Android 17 (LineageOS 24.0 base) with the 4.19 kernel for msm8998 by
 [ederevx](https://github.com/ederevx). One build covers the OnePlus 5 (cheeseburger) and 5T (dumpling).
 
 **This is an unofficial build. It is not made, tested or supported by /e/ Foundation or Murena. Installing it
@@ -11,7 +11,7 @@ build scripts.
 
 ## Status
 
-[Beta 2](https://github.com/ArnoldDeRuiter/eos-oneplus-msm8998/releases/tag/v4.6-a17-beta2) ([changes](CHANGELOG.md)), tested on one OnePlus 5T.
+[Beta 3](https://github.com/ArnoldDeRuiter/eos-oneplus-msm8998/releases/tag/v4.6.1-a17-beta3) ([changes](CHANGELOG.md)). Test results below are from one OnePlus 5T, partly with earlier betas.
 Questions and test results: [/e/OS forum](https://community.e.foundation/t/unofficial-build-oneplus-5t-dumpling-for-e-os-a17-4-6/86922)
 or [XDA](https://xdaforums.com/t/unofficial-build-oneplus-5t-dumpling-for-e-os-a17-4-6.4814313/).
 
@@ -67,6 +67,7 @@ Everything is fetched unmodified, then `tools/patch.sh` applies these. /e/OS's a
 | `0002` | device tree | Keeps 256 MiB free in `product` instead of 1.1 GiB. Without it /e/OS's apps do not fit |
 | `0003` | device tree | Leaves out boot image signing with a key that is public. It would only matter on a relocked phone, and you should not relock |
 | `0004` | `vendor/lineage` | Keeps the installer from unmounting `/cache` on a first install, which stops it with status 1. Tested on a 5T |
+| `0005` | `frameworks/base` | Makes the text selection bar readable in dark theme. Tested on a 5T |
 
 `tools/patch.sh` also adds a symlink that avoids needless recompiling. The kernel and `frameworks/base` are unmodified.
 

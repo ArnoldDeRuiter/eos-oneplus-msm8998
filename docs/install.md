@@ -27,7 +27,7 @@ The zip checks the phone, firmware and `vendor` before it writes anything.
 5. Go straight to recovery without starting the old system: choose Recovery mode with the volume keys, or power off
    and hold Volume Down + Power.
 6. "Factory reset" > "Format data/factory reset", and confirm.
-7. "Apply update" > "Apply from ADB", then on the PC: `adb sideload e-4.6-a17-DATE-UNOFFICIAL-oneplus5.zip`
+7. "Apply update" > "Apply from ADB", then on the PC: `adb sideload e-VERSION-a17-DATE-UNOFFICIAL-oneplus5.zip`
    The PC may stop at 47% and still succeed: the phone's screen decides.
 8. "Reboot system now". The first start can take 15 minutes.
 

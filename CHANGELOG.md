@@ -1,5 +1,12 @@
 # Changelog
 
+## Beta 3 (2026-12-28)
+
+- Fixed: the text selection bar (Cut, Copy, Paste) was unreadable in dark theme. The fix is also in review at LineageOS
+- Updated to /e/OS 4.6.1
+- Small updates from LineageOS, mostly translations
+- Same as beta 2: Android security patch 2026-12-01 and kernel 4.19.325-cip137
+
 ## Beta 2 (2026-12-27)
 
 - Browser and WebView updated from 158 to 159.0.8154.112
